@@ -1,16 +1,21 @@
-# Process
+# Ozeaon team guide
 
-Short reference docs for how work moves through OZEAON.
+Use [Platform and roadmap](platform-and-roadmap.md) to check what members can do today. Use the guides below to turn a proposed change into a reviewed release.
 
-Read these before raising a change, opening a ticket, or asking why something is not in dev yet.
+| I need to… | Start here |
+| --- | --- |
+| Understand the product or answer a support question | [Current features and roadmap](platform-and-roadmap.md) |
+| Define a feature and agree its scope | [New feature process](new-feature-process.md) · [Documentation conventions](documentation-conventions.md) |
+| See who acts next | [From design to release](kanban.md) |
+| Report a bug or change an approved design | [Change requests](change-requests.md) · [Design omissions](design-omissions.md) |
+| Open a PR and check the ticket link | [Pull requests and Task Manager](pr-ticket-rules.md) |
+| Test a specific build | [Preview environments](preview-environments.md) |
+| Decide whether a change is ready | [Release evidence and handoff template](release-evidence.md) |
 
-## Contents
+## Where to record work
 
-- [kanban.md](kanban.md). The 10-column board on Monday. What each column means, who owns it, and how design work reaches the dev track.
-- [change-requests.md](change-requests.md). How to change something that has already been signed off, specced, or shipped. Includes the design change flow and the bug reporting rule.
-- [preview-environments.md](preview-environments.md). QA now happens on the pull request's own preview environment rather than on staging. Where the link comes from, the test accounts, and what it changes for QA.
-- [documentation-conventions.md](documentation-conventions.md). Where visual detail lives (Figma) versus where behaviour lives (specs), and how the two stay in sync without duplicating each other.
+Keep the owner, current decision and evidence on the [Task Manager](https://task.ozeaon.net/) ticket. Use the pull request for the code change and its checks. The [Ozeaon Wiki](https://ozeaon.github.io/ozeaon-wiki/) explains the application’s design, and the [application repository (team access)](https://github.com/ozeaon/ozeaon-v2) holds the implementation.
 
-## The one-line version
+For example, saving notification preferences, delivering an email and allowing a member to cancel deletion are separate user journeys. Document them independently so a completed settings change cannot be mistaken for an email or account rollout.
 
-Spec writing, design ideation, and signoff happen in columns 1 to 6, spec first. It then enters the dev track at column 7, broken into granular dev tickets if it covers an area of the product, or as it stands if it is already a single piece of work. Anything that changes after a ticket reaches Design Done needs a change request. Internal feedback goes to BA/PM, who triage before anything reaches dev or design. External bugs come in via the bug report form.
+When a release changes what people can do, update the status guide and the relevant Wiki pages. Keep these public documents free of test logins, customer records and private operational evidence.

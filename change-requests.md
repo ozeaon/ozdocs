@@ -24,7 +24,7 @@ Every change request moves through the same six steps. No exceptions.
 
 ### 1. Log
 
-Every change request is logged as a ticket in the **Change Requests** column on the Monday Tasks board. The BA is the assignee on every change request. Anyone on the team may raise one.
+Every change request is logged as a ticket in [Ozeaon Task Manager](https://task.ozeaon.net/) under **Change Requests**. The BA is the assignee on every change request. Anyone on the team may raise one.
 
 Each ticket must contain enough to understand:
 

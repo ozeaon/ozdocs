@@ -1,47 +1,31 @@
 # Preview environments
 
-QA happens on the pull request's own preview environment.
+A preview lets QA exercise an application change before it reaches production. Eligible PRs get a dedicated Worker and a Supabase preview branch. An open PR alone does not guarantee a running preview.
 
-Every pull request into `main` gets its own deployed copy of the site with its own database. That copy is where the ticket is reviewed and QA'd. Only once it passes does the work merge, and merging deploys to production - so the preview is the last point at which a change can be caught before users see it.
+## Find the build
 
-Ideally a ticket has exactly one pull request, so every ticket has a preview to look at and every preview answers a single ticket. Some pull requests have no ticket behind them - refactors, dependency bumps, infrastructure, tidying. Those still get a preview, but they merge on code review alone and do not need QA approval. That is fine and expected. QA approval gates the tickets, not every single PR.
+1. Open the PR from the ticket. Compare the source commit with the commit shown on the checks.
+2. Open the **PR** workflow and inspect **Detect changed paths** and **Build & Deploy Preview**. Use the preview link posted for that PR. A URL may stay the same after a new revision.
+3. Match the deployment to the revision under review. If the run failed, was cancelled or still points at an earlier build, record the gap before testing.
+4. Use designated test accounts and synthetic content. Obtain access through the project’s approved channel. Keep credentials, private links and personal records out of public issues and screenshots.
 
-The point of the change is that a ticket is now tested in isolation. Previously everything queued up on staging together, so a failure could belong to any of the changes sitting there and a rejected ticket had to be unpicked from the others. On a preview, the only thing that has changed is the ticket in front of you.
+## What should have run?
 
-## Getting the link
+| Change | What to expect |
+| --- | --- |
+| Draft | The regular preview path normally waits for review readiness. Look for an explicit preview request. |
+| Documentation only | Path detection may skip the build, database and browser suites. Review the rendered content, links and navigation. |
+| Application or database change | Inspect the selected jobs and actual preview. A database check can finish before the browser journeys start. |
+| Mobile coverage | Check the device projects and cases that executed. Desktop success alone cannot establish mobile behaviour. |
 
-The URL is posted as a comment on the pull request in GitHub, and takes the form:
+Staging is a separate, on-demand environment. A test on staging has to identify its own deployed revision.
 
-```
-https://pr-123-app-ozeaon.joseph-400.workers.dev
-```
+## Run a focused check
 
-The number is the pull request number. The developer links the pull request from the Monday ticket when they move it into Code Review + QA, so the ticket is the starting point either way.
+For a notification change, start with a personal account. Read one item, reopen the list, switch to an organisation and check the counts again. Return to the personal account in another tab. Record the role and expected list at each step. For email work, use the authorised isolated fixture. A missing provider key alone cannot tell you whether code tried to send.
 
-It takes roughly seven minutes from the pull request opening for the URL to work.
+If an installer timed out, report the failed step and list the tests it prevented. If a browser assertion failed, include the first error and any retry result separately. Avoid treating a successful retry as an explanation.
 
-## Test accounts
+## Hand back the result
 
-|          |                                                                      |
-| -------- | -------------------------------------------------------------------- |
-| Email    | `alpha@ozeaon.com` through to `tango@ozeaon.com` (the NATO alphabet) |
-| Password | `ozeaon-preview`                                                     |
-
-Each preview is seeded with the same fixture: twenty accounts, three organisations, projects, articles, posts, and imagery. That means a known starting state on every ticket, which staging never gave you. Test data you create lives and dies with that preview.
-
-## What this changes for QA
-
-- Test the ticket on its own preview and record the result on the Monday ticket before it merges. A failure goes back to the developer on the same pull request.
-- QA starts once code review has approved the pull request. The preview is live before that, but anything that comes out of review rebuilds it and voids an earlier pass.
-- The preview is destroyed when the pull request merges or closes. Capture screenshots for anything that needs to live on the ticket.
-- If the developer pushes a fix after you have tested, the code updates but the sample data does not. Data-related fixes need the pull request closed and reopened to reseed — ask the developer to confirm they have done that before retesting.
-
-## Two traps
-
-**Previews send real email.** Sign-ups and invitations produce real messages to whatever address is typed. Use a made-up address unless you are specifically testing that an email arrives.
-
-**Uploaded images persist after the preview is destroyed.** Nothing confidential.
-
-## When the preview itself is broken
-
-Empty pages, missing content across the board, or a URL that never appears are build failures, not defects in the ticket. They belong back with the developer rather than in a QA report. Everything else is fair game.
+Put the build, browser, role, steps, result and a redacted evidence link on the ticket. Preserve any evidence needed after closure before the preview is removed. Use the [release checklist](release-evidence.md) for changes involving flags, data or multiple services.

@@ -1,39 +1,32 @@
-# Kanban
+# From design to release
 
-Work flows through 10 phases on the OZEAON Tasks board on Monday.
+Use [Ozeaon Task Manager](https://task.ozeaon.net/) to find the owner, decision and evidence for a change. Boards can group stages differently. Keep review and QA as separate decisions even when a board combines them.
 
-The board is split into two tracks. Columns 1 to 6 are the design track, run by BA, Designer, and PM. Columns 7 to 10 are the dev track, run by Engineering and QA.
+## Design
 
-<img width="2207" height="672" alt="image" src="https://github.com/user-attachments/assets/9a59a6d5-74c0-4e34-90de-70596d1dbffc" />
+| Stage | What the next person needs |
+| --- | --- |
+| 1. Specs Pending | The business analyst (BA) and project manager (PM) describe the problem, users, roles and expected behaviour. |
+| 2. Ready for Design | The designer has a reviewed specification and knows which flows to cover. |
+| 3. Design in Progress | Designer and BA resolve missing states together, including errors, empty results and mobile layouts. |
+| 4. Design Review | The decision maker signs off the experience. Record any changes to the specification. |
+| 5. Create Dev Tickets | Split broad areas into testable changes. Link the design and specification to each ticket. |
+| 6. Design Done | The reference design is frozen. Use a [change request](change-requests.md) for subsequent changes. |
 
-## Design track
+A small copy correction can stay on one ticket. A settings redesign usually needs several. Saving an email preference and delivering an email have different success criteria and can be reviewed separately.
 
-The spec comes first. BA and PM write it, and the designer designs against it.
+## Delivery
 
-1. Specs Pending - the entry point for a feature. BA and PM write the functional and logic spec, at feature level, for example "User Dashboard and Settings" or "Educational Resources".
-2. Ready for Design - spec is written and the feature is upcoming next for designers.
-3. Design in Progress - designer working in Figma against the spec. Design work often surfaces gaps or contradictions in the spec, which BA amends as they go.
-4. Design Review - waiting for Joseph's signoff on visual direction.
-5. Create Dev Tickets - designs are signed off and fully synced with the spec. The work that will actually be built is put into Ready for Dev from here. A broad design ticket is broken down into granular dev tickets; a narrow one that is already the size of a single piece of work moves across as it is.
-6. Design Done - designs are frozen and the dev work exists on the board. Where the design ticket was broken down, it is closed as delivered here and goes no further.
+| Stage | Who acts next | Exit evidence |
+| --- | --- | --- |
+| 7. Ready for Dev | Developer | Scope, prerequisites and acceptance cases are clear. |
+| 8. Dev In Progress | Developer | A focused PR names its deliverable and describes how to verify it. |
+| 9. Code Review | Reviewer | The reviewer checks the actual diff, required checks and effects on adjacent features. |
+| 10. QA | QA reviewer | The result names the tested revision, environment, roles and any cases left open. |
+| 11. Done | Delivery owner | The change merged. Link the result and list any remaining deployment, verification or activation work separately. |
 
-## Dev track
+A review change can invalidate preview evidence. Check the revision before handing it to QA. If QA finds a defect, return it to the developer with the smallest reproducible case, then review the correction. Keep a blocked ticket with a named next action and the evidence needed to resume it.
 
-7. Ready for Dev - developer ticket backlog, whether based on designs or not. This is where the dev tickets created in column 5 land, alongside any purely technical work.
-8. Dev in Progress - developer building the ticket.
-9. Code Review + QA - PR created, code reviewed, then QA'd on the PR's own preview environment, then merged. The ticket stays here for all of it, so review and QA are tracked on the ticket rather than as separate columns. See [preview-environments.md](preview-environments.md).
-10. Done - merged into main, which deploys to production.
+## Shared dependencies
 
-Three rules keep column 9 legible, since one column is covering three different waits:
-
-- **Review before QA.** Any change that comes out of review rebuilds the preview and voids a QA pass, so QA starts once the PR is approved.
-- **A QA failure moves the ticket back to Dev in Progress.** Otherwise it sits in a column QA thinks they own while it is actually the developer's problem, and nobody picks it up.
-- **The assignee is whoever the ticket is waiting on** - developer, then reviewer, then QA. With review and QA sharing a column, the assignee is the only thing that says which of the three it is stuck on.
-
-## Getting from design to dev
-
-Column 5 is a judgement call between BA, PM, and a dev lead: is this ticket already one piece of work, or is it an area of the product?
-
-"Update the icon in the article header" is one piece of work. It moves straight into Ready for Dev.
-
-"User Dashboard and Settings" is an area, and needs breaking into granular tickets - "Add account deletion confirmation modal", "Wire up notification preferences form", "Persist theme choice per user". Each one links back to the parent design ticket so the original design context is traceable.
+If two PRs change the same workflow, schema or permission check, agree which goes first. Prepare the second change while waiting. After the first merges, confirm its actual revision, compare the shared paths again and repeat the affected checks. See [Release evidence](release-evidence.md).
